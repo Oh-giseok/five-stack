@@ -45,6 +45,14 @@ DB는 사용하지 않으며 원본·정제·학습·예측 데이터를 파일�
 .\.venv\Scripts\python.exe -m pip install "streamlit>=1.66.1,<2"
 ```
 
+## Streamlit 배포
+
+저장소는 Streamlit Community Cloud에서 루트의 `app.py`를 진입점으로 배포할 수 있다. GitHub 저장소와 브랜치를 선택하고 **Main file path**에 `app.py`를 지정한다. **Advanced settings**에서 Python 3.12를 고른다. `requirements.txt`가 모델·UI 의존성을 설치하며 화면에서 환경변수나 Streamlit secrets를 입력할 필요는 없다.
+
+배포 전에는 `data/shared/`, `artifacts/shared_models/`, `configs/`의 Git 추적 자료가 대상 브랜치에 포함돼 있는지 확인한다. 국가별 실적과 모델 비교는 저장 자료로 표시되고, 저장 모델 예측은 사용자가 요청할 때 생성된다. 예측 생성 결과는 Community Cloud 인스턴스의 로컬 디스크에 저장되므로 인스턴스가 재시작되면 사라질 수 있다.
+
+배포 후 앱 주소는 Community Cloud의 앱 설정에서 확인한다. 코드 변경을 배포하려면 해당 GitHub 브랜치에 커밋을 푸시한다.
+
 ## 공통 환경
 
 Python 3.12.x를 기준으로 한다. 작성 환경은 3.12.10이며 의존성 범위는 `pyproject.toml`에 둔다.
@@ -96,7 +104,7 @@ API → data/raw → data/interim → data/processed
 `scripts/prepare_data.py --source comtrade`는 수입시장·한국산 수입·수출 비교를 구분해 정제하고 수입시장 금액·한국산 금액·점유율을 생성한다.
 `scripts/prepare_data.py --source world_bank`는 연간 거시지표 6개와 표준화 전 군집 후보 3개 지표를 분리해 정리한다.
 `scripts/package_dataset.py`는 승인된 지도학습 공유본을 생성·검증한다. `train.py`, `cluster.py`, `evaluate.py`, `forecast.py`는 아직 미구현이다.
-`app.py`도 비어 있으므로 지금 브라우저 대시보드가 표시되지는 않는다.
+`app.py`는 Streamlit 분석 대시보드 진입점이다.
 
 원본 수집은 로컬 `.env`의 인증키를 사용한다. 같은 snapshot의 성공 응답은 요청 조건과 SHA-256 확인 후 재사용한다.
 서로 다른 원천 단계는 별도 프로세스로 실행할 수 있지만 같은 원천·snapshot을 중복 실행하지 않는다.
