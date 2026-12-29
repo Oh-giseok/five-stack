@@ -1,2 +1,4 @@
 # Streamlit Community Cloud installs the project and its runtime dependencies.
-.[models,ui]
+# Editable install (-e) keeps the code in the repo, so paths like Path(__file__).parents[4]
+# still resolve to the repo root where data/, configs/ and artifacts/ live.
+-e .[models,ui]
